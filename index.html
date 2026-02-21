@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secret Interaction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: black;
+            color: white;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        input, button {
+            padding: 12px;
+            font-size: 16px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        iframe {
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0px, 0px); }
+            25% { transform: translate(5px, -5px); }
+            50% { transform: translate(-5px, 5px); }
+            75% { transform: translate(5px, 5px); }
+            100% { transform: translate(0px, 0px); }
+        }
+
+        .shake {
+            animation: shake 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+    <h1>Hi</h1>
+    <p>Type Hi or Hello to continue</p>
+    <input type="text" id="greetingInput">
+    <br>
+    <button onclick="checkGreeting()">Submit</button>
+</div>
+
+<!-- PAGE 2 PASSWORD -->
+<div id="page2" class="hidden">
+    <h1>One More Thing...</h1>
+    <p>What do I call you?</p>
+    <input type="text" id="passwordInput">
+    <br>
+    <button onclick="checkPassword()">Submit</button>
+</div>
+
+<!-- PAGE 3 QUESTIONS -->
+<div id="page3" class="hidden">
+    <h1 id="questionText">Are you fine today?</h1>
+    <div style="position: relative; height: 200px;">
+        <button onclick="nextQuestion()">Yes</button>
+        <button id="noBtn" onmouseover="moveNoButton()">No</button>
+    </div>
+</div>
+
+<!-- PAGE 4 VIDEO -->
+<div id="page4" class="hidden">
+    <h1>Final Surprise ❤️</h1>
+    <p>Watch till the end...</p>
+
+    <iframe width="90%" height="400"
+        src="https://www.youtube.com/embed/y18j9-FrhTQ"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+<script>
+
+var questions = [
+    "Are you fine today?",
+    "Are you smiling right now?",
+    "Do you trust me?",
+    "Are you ready for something special?",
+    "Do you promise to watch till the end?"
+];
+
+var currentQuestion = 0;
+
+function checkGreeting() {
+    var input = document.getElementById("greetingInput").value.toLowerCase();
+
+    if (input === "hi" || input === "hello") {
+        document.getElementById("page1").classList.add("hidden");
+        document.getElementById("page2").classList.remove("hidden");
+    } else {
+        alert("You must say Hi or Hello 😊");
+    }
+}
+
+function checkPassword() {
+    var password = document.getElementById("passwordInput").value.toLowerCase().trim();
+
+    if (password === "minnie j") {
+        document.getElementById("page2").classList.add("hidden");
+        document.getElementById("page3").classList.remove("hidden");
+    } else {
+        alert("Hmm... that's not what I call you 😌");
+    }
+}
+
+function nextQuestion() {
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        document.getElementById("questionText").innerText = questions[currentQuestion];
+    } else {
+        document.getElementById("page3").classList.add("hidden");
+        document.getElementById("page4").classList.remove("hidden");
+    }
+}
+
+function moveNoButton() {
+    var button = document.getElementById("noBtn");
+    var body = document.body;
+
+    var x = Math.floor(Math.random() * 300);
+    var y = Math.floor(Math.random() * 150);
+
+    button.style.position = "absolute";
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+
+    body.classList.add("shake");
+
+    setTimeout(function() {
+        body.classList.remove("shake");
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
